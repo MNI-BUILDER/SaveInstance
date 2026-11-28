@@ -1163,7 +1163,9 @@ do
 				end
 			end
 
-			writefile(CLIENT_VERSION, API_Dump)
+			if API_Dump then
+				writefile(CLIENT_VERSION, API_Dump)
+			end
 		end)
 
 		if not ok or not API_Dump then
@@ -2106,7 +2108,12 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 			end
 		else
 			if CanRead then
-				raw = instance[propertyName]
+				local ok, result = pcall(getsafeproperty, instance, propertyName)
+				if not ok then -- * Property is in the API dump but not in this client (e.g. newer API dump than client)
+					property.CanRead = false
+					return __BREAK
+				end
+				raw = result
 			else -- Assuming CanRead == nil (untested)
 				local ok, result = pcall(getsafeproperty, instance, propertyName)
 
@@ -2404,7 +2411,10 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 									and not (PropertyName == "Source" and isLuaSourceContainer(instance))
 								then -- ? Could be not just "Source" in the future
 									if new_def_inst then
-										default_instance[PropertyName] = getsafeproperty(new_def_inst, PropertyName)
+										local def_ok, def_val = pcall(getsafeproperty, new_def_inst, PropertyName)
+										if def_ok then
+											default_instance[PropertyName] = def_val
+										end
 									end
 									if default_instance[PropertyName] == raw then
 										break
