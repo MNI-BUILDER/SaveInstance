@@ -2,7 +2,7 @@
 -- https://discord.gg/wx4ThpAsmw
 
 local Params = {
-	RepoURL = "https://raw.githubusercontent.com/luau/SomeHub/main/",
+	RepoURL = "https://raw.githubusercontent.com/MNI-BUILDER/SaveInstance/main/SomeHub/",
 	UMF = "UniversalMethodFinder",
 }
 local finder, globalcontainer = loadstring(game:HttpGet(Params.RepoURL .. Params.UMF .. ".luau", true), Params.UMF)()
